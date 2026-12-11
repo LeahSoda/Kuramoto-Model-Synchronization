@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000">
+  <title>Tidal Memories</title>
+  <link rel="stylesheet" href="style.css?v=pages-safari-canvas-3">
+</head>
+<body>
+  <main>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Field information and controls">
+        <header class="page-header">
+          <nav class="version-nav" aria-label="Simulation version">
+            <a href="index.html" aria-current="page">Kuramoto</a>
+          </nav>
+          <div class="tracker-status">
+            <span class="eyebrow">Input status</span>
+            <p id="tracker" role="status">Click Enable webcam to track your hand.</p>
+            <p id="tracking-diagnostics" class="control-description">Camera frames stay in your browser. No upload or recording.</p>
+            <button id="webcam-toggle" class="webcam-toggle" type="button" aria-pressed="false">Enable webcam</button>
+            <div class="webcam-stage">
+              <video id="webcam-preview" autoplay muted playsinline hidden aria-label="Mirrored webcam preview"></video>
+              <canvas id="webcam-overlay" width="640" height="480" aria-label="Detected fingertip and influence area"></canvas>
+              <output id="hand-readout" class="hand-readout" hidden></output>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls" aria-labelledby="controls-heading">
+          <h2 id="controls-heading" class="eyebrow">Field parameters</h2>
+
+          <div class="control-group">
+            <label for="count">Voronoi seeds</label>
+            <input id="count" type="number" min="4" max="100000" value="10000">
+            <button id="rebuild" type="button">Rebuild field <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="control-group">
+            <label class="checkbox-label" for="coupling">
+              <span>Coupling</span>
+              <input id="coupling" type="checkbox" checked>
+            </label>
+            <div class="speed-label">
+              <label for="simulation-speed">Simulation speed</label>
+              <output id="speed-value" for="simulation-speed">10.0×</output>
+            </div>
+            <input id="simulation-speed" type="range" min="0.1" max="30" step="0.1" value="10">
+            <button id="audio-toggle" class="audio-toggle" type="button" aria-pressed="false">Enable audio</button>
+          </div>
+
+          <div class="control-group">
+            <label for="influence-radius">Hand influence radius</label>
+            <output id="radius-value" for="influence-radius">155 px</output>
+            <input id="influence-radius" type="range" min="0" max="1024" step="5" value="155">
+            <p class="control-description">Increase to light more nearby cells. Zero lights only the containing cell.</p>
+          </div>
+
+          <div class="coherence-group">
+            <output id="coherence" class="coherence" for="count coupling">
+              <span id="coherence-label" class="eyebrow">Field coherence</span>
+              <span id="coherence-value">—</span>
+            </output>
+            <p class="control-description">Closer to 1, closer in phase.</p>
+          </div>
+          <div class="control-group">
+            <label for="hand-tempo">Hand tempo boost</label>
+            <input id="hand-tempo" type="range" min="1" max="4" step="0.1" value="2">
+            <output id="hand-tempo-value" for="hand-tempo">2.0×</output>
+            <label for="hand-coupling">Hand coupling boost</label>
+            <input id="hand-coupling" type="range" min="0" max="12" step="0.2" value="6">
+            <output id="hand-coupling-value" for="hand-coupling">6.0</output>
+            <p class="control-description">Orange cells pulse faster near your fingertip. Coupling pulls their phases together when enabled.</p>
+          </div>
+        </section>
+
+        <section class="field-notes" aria-labelledby="field-heading">
+          <div class="field-heading">
+            <h2 id="field-heading" class="eyebrow">Oscillator field</h2>
+            <span class="eyebrow">Voronoi / Kuramoto</span>
+          </div>
+          <p class="gesture-prompt">Open your palm.</p>
+          <p id="field-instructions" class="gesture-description">Follow the fingertip dot in both views. Open your palm to turn nearby cells orange. The ring shows your influence radius; the line points to the containing cell's seed.</p>
+        </section>
+      </aside>
+
+      <figure class="field-study" aria-labelledby="field-heading" aria-describedby="field-instructions">
+        <div id="field" aria-label="Interactive field of pulsing Voronoi cells"></div>
+      </figure>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/dist/d3-delaunay.min.js"></script>
+  <script src="flash-audio.js?v=pages-safari-canvas-3"></script>
+  <script src="browser-hand-tracker.js?v=pages-safari-canvas-3"></script>
+  <script src="sketch.js?v=pages-safari-canvas-3"></script>
+</body>
+</html>
